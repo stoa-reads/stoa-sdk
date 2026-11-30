@@ -2,7 +2,7 @@
 
 Read your Stoa shelf, your reading goal and Stoa's public books from your own code.
 
-> Draft. Lives in the project folder until Seph OKs the `stoa-sdk` repo. The API is off in production until `DEV_API=on`.
+> Preview. The Stoa developer API is not switched on yet, so calls return 404 until it launches.
 
 ## Get a key
 
