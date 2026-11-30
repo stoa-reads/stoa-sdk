@@ -1,0 +1,11 @@
+{
+  "name": "@stoa/embed",
+  "version": "0.1.0",
+  "description": "Your Stoa shelf, reading goal or a Stoa book on your own web page, as custom elements. No key.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "stoa-embed.js",
+  "exports": { ".": "./stoa-embed.js" },
+  "files": ["stoa-embed.js", "NOTICE"],
+  "sideEffects": true
+}

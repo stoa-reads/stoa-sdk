@@ -1,0 +1,13 @@
+{
+  "name": "@stoa/sdk",
+  "version": "0.1.0",
+  "description": "Read your Stoa shelf, reading goal and Stoa's public books from your own code.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "files": ["src", "NOTICE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}

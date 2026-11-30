@@ -1,0 +1,88 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Stoa, StoaError } from '../src/index.js';
+
+const KEY = `stoa_sk_${'a'.repeat(32)}`;
+const reply = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers });
+
+test('sends the key as a Bearer header and reads the shelf', async () => {
+  const seen = [];
+  const stoa = new Stoa({ apiKey: KEY, fetch: async (url, init) => (seen.push([String(url), init.headers.authorization]), reply(200, { books: [{ id: 'b1' }] })) });
+  assert.deepEqual(await stoa.shelf({ shelf: 'read' }), [{ id: 'b1' }]);
+  assert.deepEqual(seen, [['https://stoareads.app/api/v1/me/shelf?shelf=read', `Bearer ${KEY}`]]);
+});
+
+test('typed errors carry status and code', async () => {
+  const stoa = new Stoa({ apiKey: KEY, fetch: async () => reply(403, { error: 'nope', code: 'missing_scope' }) });
+  await assert.rejects(stoa.goal(), (e) => e instanceof StoaError && e.status === 403 && e.code === 'missing_scope');
+});
+
+test('retries once on 429', async () => {
+  let n = 0;
+  const stoa = new Stoa({ apiKey: KEY, fetch: async () => (++n === 1 ? reply(429, { error: 'slow' }, { 'retry-after': '0' }) : reply(200, { book: { id: 'x' } })) });
+  assert.deepEqual(await stoa.book('x'), { id: 'x' });
+  assert.equal(n, 2);
+});
+
+test('refuses a missing or wrong-shaped key', () => {
+  assert.throws(() => new Stoa({ apiKey: 'pk_123' }), StoaError);
+});
+
+test('refuses to run in a browser, a page or a worker', (t) => {
+  const g = globalThis;
+  const set = (k, v) => {
+    const had = Object.getOwnPropertyDescriptor(g, k);
+    Object.defineProperty(g, k, { value: v, configurable: true, writable: true });
+    t.after(() => (had ? Object.defineProperty(g, k, had) : delete g[k]));
+  };
+  const browser = (e) => e instanceof StoaError && e.code === 'browser';
+  set('window', {});
+  set('document', {});
+  assert.throws(() => new Stoa({ apiKey: KEY }), browser);
+  delete g.window;
+  delete g.document;
+  set('WorkerGlobalScope', function WorkerGlobalScope() {});
+  assert.throws(() => new Stoa({ apiKey: KEY }), browser);
+  delete g.WorkerGlobalScope;
+  set('importScripts', () => {});
+  assert.throws(() => new Stoa({ apiKey: KEY }), browser);
+});
+
+test('baseUrl must be https, except localhost for tests', () => {
+  for (const b of ['http://stoareads.app/api/v1', 'ftp://x/y', 'not a url'])
+    assert.throws(() => new Stoa({ apiKey: KEY, baseUrl: b }), (e) => e.code === 'bad_base_url', b);
+  for (const b of ['https://example.org/api/v1', 'http://localhost:8787/api/v1', 'http://127.0.0.1/api/v1'])
+    assert.ok(new Stoa({ apiKey: KEY, baseUrl: b }), b);
+});
+
+test('never follows a redirect, and the key is never in an error', async () => {
+  let init;
+  const stoa = new Stoa({ apiKey: KEY, fetch: async (_u, i) => ((init = i), reply(500, { error: 'boom' })) });
+  const err = await stoa.me().catch((e) => e);
+  assert.equal(init.redirect, 'error');
+  for (const s of [String(err), err.stack, JSON.stringify(err), JSON.stringify(stoa), String(stoa)]) assert.ok(!s.includes(KEY), s);
+});
+
+test('at most one retry, never after a long wait or the day limit', async () => {
+  for (const retries of [5, Infinity]) {
+    let n = 0;
+    const stoa = new Stoa({ apiKey: KEY, retries, fetch: async () => (++n, reply(429, { error: 'slow' }, { 'retry-after': '0' })) });
+    await assert.rejects(stoa.me(), (e) => e.status === 429);
+    assert.equal(n, 2, `retries: ${retries}`);
+  }
+  for (const [body, headers] of [
+    [{ error: 'slow' }, { 'retry-after': '3600' }],
+    [{ error: 'This key has used its requests for today.' }, { 'retry-after': '0' }],
+  ]) {
+    let n = 0;
+    const stoa = new Stoa({ apiKey: KEY, fetch: async () => (++n, reply(429, body, headers)) });
+    const t0 = Date.now();
+    await assert.rejects(stoa.me(), (e) => e.status === 429);
+    assert.equal(n, 1);
+    assert.ok(Date.now() - t0 < 500);
+  }
+  let n = 0;
+  const off = new Stoa({ apiKey: KEY, retries: 0, fetch: async () => (++n, reply(429, { error: 'slow' })) });
+  await assert.rejects(off.me());
+  assert.equal(n, 1);
+});
