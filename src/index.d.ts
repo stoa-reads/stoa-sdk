@@ -1,5 +1,7 @@
 export declare const DEFAULT_BASE_URL: string;
+export declare const VERSION: string;
 export declare const MAX_RETRY_WAIT_S: number;
+export declare const MAX_IDS: number;
 
 export type Shelf = 'want' | 'reading' | 'read';
 export type Scope = 'catalog:read' | 'shelf:read' | 'goal:read';
@@ -30,11 +32,19 @@ export declare class StoaError extends Error {
   retryAfter: number | null;
 }
 
+export interface StoaOptions {
+  apiKey: string;
+  /** Names your app in Stoa's logs, like "my-app/1.0". */
+  userAgent?: string;
+  baseUrl?: string;
+  fetch?: typeof fetch;
+  retries?: 0 | 1;
+}
+
 export declare class Stoa {
-  constructor(options: { apiKey: string; baseUrl?: string; fetch?: typeof fetch; retries?: 0 | 1 });
-  me(): Promise<Me>;
-  shelf(options?: { shelf?: Shelf }): Promise<ShelfBook[]>;
-  goal(options?: { year?: number }): Promise<Goal>;
-  book(id: string): Promise<Book>;
-  books(ids: Iterable<string>): Promise<Book[]>;
+  constructor(options: StoaOptions);
+  readonly me: { get(): Promise<Me> };
+  readonly shelf: { list(options?: { shelf?: Shelf }): Promise<ShelfBook[]> };
+  readonly goals: { get(options?: { year?: number }): Promise<Goal> };
+  readonly books: { get(id: string): Promise<Book>; getMany(ids: Iterable<string>): Promise<Book[]> };
 }
