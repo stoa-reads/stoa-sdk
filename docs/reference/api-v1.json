@@ -1,0 +1,217 @@
+{
+  "version": "v1",
+  "base": "https://stoareads.app/api/v1",
+  "resources": [
+    {
+      "slug": "me",
+      "title": "Me",
+      "summary": "Who a key belongs to: the reader page it reads, and the key's own name and scopes.",
+      "sdk": "stoa.me",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/me",
+          "scope": "any",
+          "sdk": "stoa.me.get()",
+          "summary": "The key's reader page and the key itself. Any live key can call it, whatever its scopes, so it is the call to check a key with.",
+          "params": [],
+          "response": {
+            "reader.handle": ["string | null", "The reader page's handle, as in stoareads.com/@handle. null until the reader picks one."],
+            "reader.public": ["boolean", "Whether the reader page is public. A key reads the whole shelf either way."],
+            "reader.url": ["string | null", "The reader page's address on stoareads.com."],
+            "key.id": ["string", "The key's id, as Settings › Developer keys shows it."],
+            "key.name": ["string", "The name given to the key when it was made."],
+            "key.scopes": ["string[]", "What the key may read: catalog:read, shelf:read, goal:read."]
+          },
+          "example": {
+            "reader": { "handle": "ana-lima", "public": true, "url": "https://stoareads.com/@ana-lima" },
+            "key": { "id": "k7Qm2xTa9P", "name": "My reading site", "scopes": ["catalog:read", "shelf:read", "goal:read"] }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shelf",
+      "title": "Shelf",
+      "summary": "Your books on Stoa: Want to read, Reading now and Read. Never ratings, notes, Did not finish or reading progress.",
+      "sdk": "stoa.shelf",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/me/shelf",
+          "scope": "shelf:read",
+          "sdk": "stoa.shelf.list({ shelf })",
+          "summary": "Your books, Reading now first, then Want to read in your own order, then Read with the most recently finished first.",
+          "params": [
+            ["shelf", "query", "want | reading | read", "Only this shelf. All three when left out."]
+          ],
+          "response": {
+            "books[].id": ["string", "Stoa's id for the book, the same one stoareads.com/book/<id> uses."],
+            "books[].title": ["string", "The title, with its subtitle."],
+            "books[].authors": ["string[]", "Authors in credit order."],
+            "books[].year": ["number | null", "First publication year."],
+            "books[].isbn": ["string | null", "ISBN-13 of the edition on your shelf, when known."],
+            "books[].cover": ["string", "Cover address, relative to stoareads.app."],
+            "books[].shelf": ["string", "want, reading or read."],
+            "books[].finishedOn": ["string | null", "The day you finished it (YYYY-MM-DD), for Read books."],
+            "books[].favourite": ["boolean", "Whether you marked it a favourite."],
+            "books[].amazonUrl": ["string", "A buy link. It carries Stoa's Amazon Associates tag: use it as given."]
+          },
+          "example": {
+            "books": [
+              {
+                "id": "deep-work-newport",
+                "title": "Deep Work: Rules for Focused Success in a Distracted World",
+                "authors": ["Cal Newport"],
+                "year": 2016,
+                "isbn": "9781455586691",
+                "cover": "/api/covers/mine/deep-work-newport?v=3",
+                "shelf": "reading",
+                "finishedOn": null,
+                "favourite": false,
+                "amazonUrl": "https://www.amazon.com/dp/1455586692?tag=stoareads-20"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "goals",
+      "title": "Goals",
+      "summary": "Your reading goal for a year and how far along it you are.",
+      "sdk": "stoa.goals",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/me/goal",
+          "scope": "goal:read",
+          "sdk": "stoa.goals.get({ year })",
+          "summary": "Your goal for one year, and how many books on your Read shelf you finished that year.",
+          "params": [
+            ["year", "query", "number", "Last year, this year or next year. This year when left out."]
+          ],
+          "response": {
+            "goal.year": ["number", "The year asked for."],
+            "goal.target": ["number | null", "How many books you set out to read. null when you set no goal."],
+            "goal.read": ["number", "Books on your Read shelf with a finish date in that year."]
+          },
+          "example": { "goal": { "year": 2026, "target": 24, "read": 19 } }
+        }
+      ]
+    },
+    {
+      "slug": "books",
+      "title": "Books",
+      "summary": "Stoa's public catalog: the same title, authors and year each book's page on stoareads.com shows.",
+      "sdk": "stoa.books",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/:id",
+          "scope": "catalog:read",
+          "sdk": "stoa.books.get(id)",
+          "summary": "One Stoa book by its id.",
+          "params": [
+            ["id", "path", "string", "Stoa's book id: lowercase letters, digits and dashes, as in stoareads.com/book/<id>."]
+          ],
+          "response": {
+            "book.id": ["string", "Stoa's id for the book."],
+            "book.title": ["string", "The title, with its subtitle."],
+            "book.authors": ["string[]", "Authors in credit order."],
+            "book.year": ["number | null", "First publication year."],
+            "book.url": ["string | null", "The book's page on stoareads.com."]
+          },
+          "example": {
+            "book": {
+              "id": "poor-charlies-almanack",
+              "title": "Poor Charlie's Almanack: The Essential Wit and Wisdom of Charles T. Munger",
+              "authors": ["Charles T. Munger"],
+              "year": 2005,
+              "url": "https://stoareads.com/book/poor-charlies-almanack"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/books",
+          "scope": "catalog:read",
+          "sdk": "stoa.books.getMany(ids)",
+          "summary": "Up to 50 Stoa books in one request. Ids Stoa doesn't know are left out rather than failing the request.",
+          "params": [
+            ["ids", "query", "string", "Comma-separated book ids, at most 50."]
+          ],
+          "response": {
+            "books[]": ["Book[]", "The same fields as one book, in the order asked for."]
+          },
+          "example": {
+            "books": [
+              { "id": "deep-work-newport", "title": "Deep Work: Rules for Focused Success in a Distracted World", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work-newport" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "embeds",
+      "title": "Embed data",
+      "summary": "What the @stoa/embed widgets read: a public reader page and public books. No key, and open to any web page.",
+      "sdk": "@stoa/embed",
+      "keyless": true,
+      "base": "https://stoareads.app/api/embed",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/readers/:handle",
+          "scope": "none",
+          "sdk": "<stoa-shelf>, <stoa-goal>",
+          "summary": "Exactly what a signed-out visitor sees on stoareads.com/@handle. A private page, an unknown handle and an account being erased all answer the same 404.",
+          "params": [
+            ["handle", "path", "string", "The reader page's handle."],
+            ["shelf", "query", "want | reading | read", "Only this shelf. Up to 60 books a shelf."]
+          ],
+          "response": {
+            "reader": ["object", "{ handle, name, url } of the public page."],
+            "goal": ["object | null", "{ year, target, read } for this year."],
+            "counts": ["object", "How many books are on each shelf."],
+            "books": ["object[]", "Shelf books, without ratings, notes, Did not finish or dates added. Covers come from Open Library or Google Books, or null for a typeset cover."]
+          },
+          "example": {
+            "reader": { "handle": "ana-lima", "name": "Ana Lima", "url": "https://stoareads.com/@ana-lima" },
+            "goal": { "year": 2026, "target": 24, "read": 19 },
+            "counts": { "want": 31, "reading": 2, "read": 57 },
+            "books": []
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/books/:id",
+          "scope": "none",
+          "sdk": "<stoa-book>",
+          "summary": "One public Stoa book, as on its page.",
+          "params": [
+            ["id", "path", "string", "Stoa's book id."]
+          ],
+          "response": {
+            "book": ["object", "{ id, title, authors, year, url }"]
+          },
+          "example": { "book": { "id": "deep-work-newport", "title": "Deep Work: Rules for Focused Success in a Distracted World", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work-newport" } }
+        }
+      ]
+    }
+  ],
+  "scopes": [
+    ["catalog:read", "Public Stoa books by id.", "stoa.books.get, stoa.books.getMany"],
+    ["shelf:read", "Your whole shelf: Want to read, Reading now and Read, even when your reader page is private.", "stoa.shelf.list"],
+    ["goal:read", "Your reading goal and how many books you've read toward it.", "stoa.goals.get"]
+  ],
+  "errors": [
+    [200, "", "It worked.", ""],
+    [400, "", "A parameter is wrong, like shelf=dnf or more than 50 ids.", "{ \"error\": \"shelf is want, reading or read\" }"],
+    [401, "invalid_key", "No key, a key with the wrong shape, or a key that was revoked.", "{ \"error\": \"This needs a valid Stoa API key\", \"code\": \"invalid_key\" }"],
+    [403, "missing_scope", "The key doesn't have the scope the route needs.", "{ \"error\": \"This key doesn't have the shelf:read scope\", \"code\": \"missing_scope\" }"],
+    [404, "not_found", "No such route, or no Stoa book by that id.", "{ \"error\": \"No Stoa book by that id\", \"code\": \"not_found\" }"],
+    [405, "", "Anything but GET or HEAD. The API is read-only.", "{ \"error\": \"The Stoa API is read-only: use GET\" }"],
+    [429, "", "Over the minute or day limit, or too many wrong keys from one address. Wait a minute; a day limit resets over 24 hours.", "{ \"error\": \"Too many requests. Try again in a minute.\" }"]
+  ]
+}

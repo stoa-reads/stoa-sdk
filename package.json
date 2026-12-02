@@ -1,13 +1,36 @@
 {
   "name": "@stoa/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read your Stoa shelf, reading goal and Stoa's public books from your own code.",
   "type": "module",
   "license": "Apache-2.0",
   "main": "src/index.js",
   "types": "src/index.d.ts",
-  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
-  "files": ["src", "NOTICE"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./testing": {
+      "types": "./src/testing.d.ts",
+      "default": "./src/testing.js"
+    }
+  },
+  "files": [
+    "src",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "docs": "node scripts/build-docs.mjs",
+    "docs:serve": "node scripts/build-docs.mjs --serve"
+  },
+  "homepage": "https://stoa-reads.github.io/stoa-sdk/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stoa-reads/stoa-sdk.git"
+  }
 }
