@@ -33,7 +33,7 @@
     {
       "slug": "shelf",
       "title": "Shelf",
-      "summary": "Your books on Stoa: Want to read, Reading now and Read. Never ratings, notes, Did not finish or reading progress.",
+      "summary": "Your books on Stoa: Want to read, Reading now and Read. Never ratings, notes, Didn't finish or reading progress.",
       "sdk": "stoa.shelf",
       "endpoints": [
         {
@@ -174,7 +174,7 @@
             "reader": ["object", "{ handle, name, url } of the public page."],
             "goal": ["object | null", "{ year, target, read } for this year."],
             "counts": ["object", "How many books are on each shelf."],
-            "books": ["object[]", "Shelf books, without ratings, notes, Did not finish or dates added. Covers come from Open Library or Google Books, or null for a typeset cover."]
+            "books": ["object[]", "Shelf books, without ratings, notes, Didn't finish or dates added. Covers come from Open Library or Google Books, or null for a typeset cover."]
           },
           "example": {
             "reader": { "handle": "ana-lima", "name": "Ana Lima", "url": "https://stoareads.com/@ana-lima" },

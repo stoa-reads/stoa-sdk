@@ -90,7 +90,7 @@ what you're building.
 
 - **It's your data.** A key reads one reader: the one who made it. There is no way to read another member's shelf
   through a key. Public reader pages are available to [embeds](/api/reference/embeds/) instead.
-- **What never leaves.** Ratings, notes, Did not finish books, reading progress, start dates, and Stoa's grades,
+- **What never leaves.** Ratings, notes, Didn't finish books, reading progress, start dates, and Stoa's grades,
   scores and ranking signals. These are not in the API at any scope.
 - **Buy links.** `amazonUrl` carries Stoa's Amazon Associates tag. Use it as given, or leave it out.
 - **Preview.** v1 may still change before launch. Changes will be listed in the [changelog](/sdk/changelog/).

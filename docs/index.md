@@ -33,7 +33,7 @@ or link your notes to Stoa's book pages.
 
 - **Your data, read-only.** A key reads the shelf and goal of the person who made it, and Stoa's public catalog.
   Nothing else, and nothing is ever written.
-- **Some things never leave Stoa.** Ratings, notes, Did not finish, reading progress and Stoa's ranking data are not
+- **Some things never leave Stoa.** Ratings, notes, Didn't finish, reading progress and Stoa's ranking data are not
   in the API, even for your own account.
 - **Keys are secrets.** Keep them on a server. The API won't answer a browser that sends one.
 

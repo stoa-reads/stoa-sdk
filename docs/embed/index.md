@@ -58,4 +58,4 @@ document.querySelector('stoa-shelf').addEventListener('stoa-error', (e) => {
 
 - Widgets never read a cookie or a key, so they show the public view even to you.
 - A page made private stops showing within 5 minutes, as Stoa's edge cache expires.
-- Ratings, notes, Did not finish and dates added are never in embed data.
+- Ratings, notes, Didn't finish and dates added are never in embed data.

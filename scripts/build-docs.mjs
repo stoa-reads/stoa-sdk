@@ -266,6 +266,8 @@ export function rel(from, to) {
 }
 
 const GITHUB = 'https://github.com/stoa-reads/stoa-sdk';
+// The StoaReads wordmark, the same paths stoareads.com draws, inline so it takes the band's colour.
+const WORDMARK = read(join(DOCS, 'assets', 'wordmark.svg')).trim().replace(/ xmlns="[^"]*"/, '');
 
 function layout(page, { pages, nav, html, toc, absBase = null }) {
   // The 404 page is served at any address, so its links are absolute from the site's base.
@@ -310,7 +312,7 @@ function layout(page, { pages, nav, html, toc, absBase = null }) {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="${link('/')}"><img src="${link('/assets/favicon.svg')}" alt="" width="28" height="28"><span>Stoa</span><span class="brand-sub">developers</span></a>
+  <a class="brand" href="${link('/')}" aria-label="StoaReads developers">${WORDMARK}<span class="brand-sub">developers</span></a>
   <nav class="top-links" aria-label="Elsewhere">
     <a href="https://stoareads.com">stoareads.com</a>
     <a href="${GITHUB}">GitHub</a>
@@ -319,7 +321,7 @@ function layout(page, { pages, nav, html, toc, absBase = null }) {
 <div class="shell">
   <details class="side" open>
     <summary>Menu</summary>
-    <nav aria-label="Docs"><ul class="nav">${navHtml}</ul></nav>
+    <nav aria-label="Docs"><ul class="nav">${navHtml}<li class="nav-out"><p class="nav-section">Elsewhere</p><ul><li><a href="https://stoareads.com">stoareads.com</a></li><li><a href="${GITHUB}">GitHub</a></li></ul></li></ul></nav>
   </details>
   <main id="main">
     <article>

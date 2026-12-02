@@ -76,7 +76,7 @@ export class Stoa {
       get: () => get('/me'),
     });
     this.shelf = Object.freeze({
-      /** Your books, optionally one shelf: 'want' | 'reading' | 'read'. Never Did not finish, ratings or notes. */
+      /** Your books, optionally one shelf: 'want' | 'reading' | 'read'. Never Didn't finish, ratings or notes. */
       list: async ({ shelf } = {}) => (await get('/me/shelf', { shelf })).books,
     });
     this.goals = Object.freeze({
