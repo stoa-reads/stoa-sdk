@@ -34,6 +34,7 @@ try {
 | `missing_scope` | 403 | The key can't read this. See [Keys and scopes](/api/keys-and-scopes/). |
 | `not_found` | 404 | No such book, or no such route. Before launch, every call answers 404. |
 | `too_many_ids` | 0 | More than 50 ids in `books.getMany`. Split the list. |
+| `bad_ids` | 0 | `books.getMany` needs a list of id strings, not one string. |
 | `no_key`, `bad_base_url`, `bad_user_agent`, `browser` | 0 | A setup mistake, thrown by `new Stoa()`. |
 
 ## Retries
@@ -67,7 +68,7 @@ test('shows the goal', async () => {
 
 A route is a path under `/api/v1`, without the query string. It answers with a body (status 200), with
 `{ status, body, headers }`, or with a function of the request URL that returns either. A path with no route answers
-`404 not_found`. `fetch.calls` keeps every request, with its path, query and headers.
+`404 not_found`. `fetch.calls` keeps every request, with its path, query and headers (the `authorization` header redacted).
 
 ## Testing against a local server
 

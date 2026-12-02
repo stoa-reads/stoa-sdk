@@ -8,7 +8,8 @@
 //
 // A route is a path under /api/v1 (the query string is ignored) and answers with a body (200), with
 // { status, body, headers } for anything else, or with a function of the URL that returns either.
-// A path with no route answers 404 not_found, as the API does. Every request is kept in fetch.calls.
+// A path with no route answers 404 not_found, as the API does. Every request is kept in fetch.calls, with the
+// authorization header redacted.
 
 /** A key with the right shape that no Stoa server will ever accept. */
 export const TEST_KEY = `stoa_sk_${'0'.repeat(32)}`;
@@ -20,7 +21,10 @@ export function mockFetch(routes = {}) {
   const fetch = async (input, init = {}) => {
     const url = new URL(String(input));
     const path = url.pathname.replace(/^.*?\/api\/v1(?=\/|$)/, '').replace(/\/+$/, '') || '/';
-    calls.push({ url: url.href, path, query: Object.fromEntries(url.searchParams), headers: { ...(init.headers || {}) } });
+    const headers = { ...(init.headers || {}) };
+    // Never keep a key in calls: a test that snapshots or logs them would print it (Forge on #2).
+    if (headers.authorization) headers.authorization = 'Bearer [redacted]';
+    calls.push({ url: url.href, path, query: Object.fromEntries(url.searchParams), headers });
     let answer = Object.hasOwn(routes, path) ? routes[path] : undefined;
     if (typeof answer === 'function') answer = await answer(url);
     const reply = answer === undefined ? { status: 404, body: { error: 'Not found', code: 'not_found' } } : isReply(answer) ? answer : { status: 200, body: answer };

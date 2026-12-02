@@ -10,7 +10,7 @@
 // path, a custom domain or a local folder.
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve, extname } from 'node:path';
+import { dirname, join, relative, resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 
@@ -374,11 +374,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv.includes('--serve')) {
     createServer((req, res) => {
       let p = join(outDir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-      if (!p.startsWith(outDir)) return res.writeHead(403).end();
+      if (p !== outDir && !p.startsWith(outDir + sep)) return res.writeHead(403).end();
       if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
       if (!existsSync(p)) return res.writeHead(404, { 'content-type': TYPES['.html'] }).end(read(join(outDir, '404.html')));
       res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(readFileSync(p));
-    }).listen(4321, () => console.log('Serving on http://localhost:4321/'));
+    }).listen(4321, '127.0.0.1', () => console.log('Serving on http://localhost:4321/'));
   }
 }
 

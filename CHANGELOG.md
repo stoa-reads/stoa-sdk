@@ -14,7 +14,7 @@ Resources, modelled on the API reference: one per part of the API.
 
 - New: `userAgent` option, sent with the SDK's version so problems can be traced to your app.
 - New: `@stoa/sdk/testing` with `mockFetch` and `TEST_KEY`, for tests without a network or a key.
-- New: `books.getMany` drops repeated ids and refuses more than 50 before calling Stoa (`too_many_ids`).
+- New: `books.getMany` drops repeated ids and refuses more than 50 (`too_many_ids`) or anything but a list of strings (`bad_ids`) before calling Stoa.
 - New: the client and its resources are frozen.
 - New: developer docs, built from `docs/` for GitHub Pages.
 

@@ -88,7 +88,10 @@ export class Stoa {
       get: async (id) => (await get(`/books/${encodeURIComponent(id)}`)).book,
       /** Up to 50 public Stoa books in one request; unknown ids are left out. */
       getMany: async (ids) => {
+        if (typeof ids === 'string' || typeof ids?.[Symbol.iterator] !== 'function')
+          throw new StoaError('Pass a list of book ids', { status: 0, code: 'bad_ids' });
         const list = [...new Set(ids)];
+        if (list.some((id) => typeof id !== 'string')) throw new StoaError('Book ids are strings', { status: 0, code: 'bad_ids' });
         if (!list.length) return [];
         if (list.length > MAX_IDS) throw new StoaError(`At most ${MAX_IDS} books at a time`, { status: 0, code: 'too_many_ids' });
         return (await get('/books', { ids: list.join(',') })).books;

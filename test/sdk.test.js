@@ -104,6 +104,7 @@ test('books.getMany sends one request for up to 50 unique ids and refuses more w
   assert.deepEqual(await stoa.books.getMany([]), []);
   const many = Array.from({ length: 51 }, (_, i) => `b${i}`);
   await assert.rejects(stoa.books.getMany(many), (e) => e.code === 'too_many_ids');
+  for (const bad of ['deep-work', 42, null, [1, 2]]) await assert.rejects(stoa.books.getMany(bad), (e) => e.code === 'bad_ids');
   assert.equal(fetch.calls.length, 1);
 });
 
@@ -123,4 +124,5 @@ test('mockFetch answers routes, statuses and 404 like the API, and keeps every c
   await assert.rejects(stoa.shelf.list(), (e) => e.status === 403 && e.code === 'missing_scope');
   await assert.rejects(stoa.books.get('nope'), (e) => e.status === 404 && e.code === 'not_found');
   assert.deepEqual(fetch.calls.map((c) => [c.path, c.query]), [['/me/goal', { year: '2026' }], ['/me/shelf', {}], ['/books/nope', {}]]);
+  assert.ok(fetch.calls.every((c) => c.headers.authorization === 'Bearer [redacted]'), 'the key is never kept in calls');
 });
