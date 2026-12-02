@@ -60,10 +60,10 @@ console.log(me.reader.url);
 | | |
 |---|---|
 | Base address | `https://stoareads.app/api/v1` |
-| Format | JSON. Every answer carries `x-stoa-api: v1`. |
+| Format | JSON. Successful answers carry `x-stoa-api: v1`. |
 | Methods | `GET` and `HEAD` only. The API is read-only. |
 | Auth | `Authorization: Bearer stoa_sk_...` on every request. Cookies are ignored. |
-| Caching | `cache-control: private, no-store`. Cache on your side if you need to. |
+| Caching | Answers are `private, no-store`. Cache on your side if you need to. |
 | Browsers | Not served. v1 sends no CORS headers, so a page can't call it with a key. Use [embeds](/embed/) for pages. |
 | Redirects | None. A redirect means something is wrong: don't follow it with your key. |
 

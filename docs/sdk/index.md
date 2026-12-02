@@ -14,7 +14,7 @@ const stoa = new Stoa({ apiKey: process.env.STOA_API_KEY, userAgent: 'my-site/1.
 const me = await stoa.me.get();
 const reading = await stoa.shelf.list({ shelf: 'reading' });
 const goal = await stoa.goals.get();
-const book = await stoa.books.get('deep-work-newport');
+const book = await stoa.books.get('deep-work');
 ```
 
 ## Resources

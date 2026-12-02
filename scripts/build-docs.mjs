@@ -182,16 +182,16 @@ export function referencePage(resource, spec) {
     md.push('### Response', '', '| Field | Type | Description |', '|---|---|---|');
     for (const [field, [type, desc]] of Object.entries(ep.response)) md.push(`| \`${field}\` | \`${type.replace(/\|/g, '\\|')}\` | ${desc} |`);
     md.push('');
-    const path = ep.path.replace(':id', ep.example.book?.id || 'deep-work-newport').replace(':handle', 'ana-lima');
+    const path = ep.path.replace(':id', ep.example.book?.id || 'deep-work').replace(':handle', 'ana-lima');
     const q = ep.params.find((p) => p[1] === 'query');
-    const query = !q ? '' : q[0] === 'ids' ? '?ids=deep-work-newport,poor-charlies-almanack' : q[0] === 'shelf' ? '?shelf=reading' : `?${q[0]}=2026`;
+    const query = !q ? '' : q[0] === 'ids' ? '?ids=deep-work,poor-charlie-s-almanack-munger' : q[0] === 'shelf' ? '?shelf=reading' : `?${q[0]}=2026`;
     md.push('### Example', '');
     md.push('```sh title="Request"');
     md.push(resource.keyless ? `curl ${base}${path}${query}` : `curl ${base}${path}${query} \\\n  -H "Authorization: Bearer $STOA_API_KEY"`);
     md.push('```', '');
     if (!resource.keyless) {
       md.push('```js title="SDK"');
-      md.push(`const result = await ${ep.sdk.replace('({ shelf })', "({ shelf: 'reading' })").replace('({ year })', '({ year: 2026 })').replace('(ids)', "(['deep-work-newport', 'poor-charlies-almanack'])").replace('(id)', `('${ep.example.book?.id || 'deep-work-newport'}')`)};`);
+      md.push(`const result = await ${ep.sdk.replace('({ shelf })', "({ shelf: 'reading' })").replace('({ year })', '({ year: 2026 })').replace('(ids)', "(['deep-work', 'poor-charlie-s-almanack-munger'])").replace('(id)', `('${ep.example.book?.id || 'deep-work'}')`)};`);
       md.push('```', '');
     }
     md.push('```json title="Response"', JSON.stringify(ep.example, null, 2), '```', '');

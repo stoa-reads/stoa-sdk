@@ -11,8 +11,8 @@ A Stoa book id is lowercase letters, digits and dashes, and it's the last part o
 
 | Page | Id |
 |---|---|
-| `stoareads.com/book/deep-work-newport` | `deep-work-newport` |
-| `stoareads.com/book/poor-charlies-almanack` | `poor-charlies-almanack` |
+| `stoareads.com/book/deep-work` | `deep-work` |
+| `stoareads.com/book/poor-charlie-s-almanack-munger` | `poor-charlie-s-almanack-munger` |
 
 Ids don't change once a book is on Stoa. Store them in your notes, your database or your posts, and link with
 `https://stoareads.com/book/<id>`.
@@ -20,7 +20,7 @@ Ids don't change once a book is on Stoa. Store them in your notes, your database
 ## One book
 
 ```js
-const book = await stoa.books.get('deep-work-newport');
+const book = await stoa.books.get('deep-work');
 // { id, title, authors, year, url }
 ```
 
@@ -29,7 +29,7 @@ An id Stoa doesn't know answers `404` with `code: "not_found"`.
 ## Many books in one request
 
 ```js
-const books = await stoa.books.getMany(['deep-work-newport', 'poor-charlies-almanack', 'no-such-book']);
+const books = await stoa.books.getMany(['deep-work', 'poor-charlie-s-almanack-munger', 'no-such-book']);
 // two books: unknown ids are left out rather than failing the request
 ```
 

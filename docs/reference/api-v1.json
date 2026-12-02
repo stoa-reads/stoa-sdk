@@ -47,7 +47,7 @@
           ],
           "response": {
             "books[].id": ["string", "Stoa's id for the book, the same one stoareads.com/book/<id> uses."],
-            "books[].title": ["string", "The title, with its subtitle."],
+            "books[].title": ["string", "The title, as its page shows it."],
             "books[].authors": ["string[]", "Authors in credit order."],
             "books[].year": ["number | null", "First publication year."],
             "books[].isbn": ["string | null", "ISBN-13 of the edition on your shelf, when known."],
@@ -60,12 +60,12 @@
           "example": {
             "books": [
               {
-                "id": "deep-work-newport",
-                "title": "Deep Work: Rules for Focused Success in a Distracted World",
+                "id": "deep-work",
+                "title": "Deep Work",
                 "authors": ["Cal Newport"],
                 "year": 2016,
                 "isbn": "9781455586691",
-                "cover": "/api/covers/mine/deep-work-newport?v=3",
+                "cover": "/api/covers/mine/deep-work?v=3",
                 "shelf": "reading",
                 "finishedOn": null,
                 "favourite": false,
@@ -117,18 +117,18 @@
           ],
           "response": {
             "book.id": ["string", "Stoa's id for the book."],
-            "book.title": ["string", "The title, with its subtitle."],
+            "book.title": ["string", "The title, as its page shows it."],
             "book.authors": ["string[]", "Authors in credit order."],
             "book.year": ["number | null", "First publication year."],
             "book.url": ["string | null", "The book's page on stoareads.com."]
           },
           "example": {
             "book": {
-              "id": "poor-charlies-almanack",
-              "title": "Poor Charlie's Almanack: The Essential Wit and Wisdom of Charles T. Munger",
+              "id": "poor-charlie-s-almanack-munger",
+              "title": "Poor Charlie's Almanack",
               "authors": ["Charles T. Munger"],
-              "year": 2005,
-              "url": "https://stoareads.com/book/poor-charlies-almanack"
+              "year": null,
+              "url": "https://stoareads.com/book/poor-charlie-s-almanack-munger"
             }
           }
         },
@@ -146,7 +146,7 @@
           },
           "example": {
             "books": [
-              { "id": "deep-work-newport", "title": "Deep Work: Rules for Focused Success in a Distracted World", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work-newport" }
+              { "id": "deep-work", "title": "Deep Work", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work" }
             ]
           }
         }
@@ -165,14 +165,14 @@
           "path": "/readers/:handle",
           "scope": "none",
           "sdk": "<stoa-shelf>, <stoa-goal>",
-          "summary": "Exactly what a signed-out visitor sees on stoareads.com/@handle. A private page, an unknown handle and an account being erased all answer the same 404.",
+          "summary": "Exactly what a signed-out visitor sees on stoareads.com/@handle. A private page, an unknown handle and an account being erased all answer the same 404. Limits: 120 requests a minute per address and 600 per handle; answers are cached for 5 minutes.",
           "params": [
             ["handle", "path", "string", "The reader page's handle."],
             ["shelf", "query", "want | reading | read", "Only this shelf. Up to 60 books a shelf."]
           ],
           "response": {
             "reader": ["object", "{ handle, name, url } of the public page."],
-            "goal": ["object | null", "{ year, target, read } for this year."],
+            "goal": ["object", "{ year, target, read } for this year. target is null when no goal is set."],
             "counts": ["object", "How many books are on each shelf."],
             "books": ["object[]", "Shelf books, without ratings, notes, Didn't finish or dates added. Covers come from Open Library or Google Books, or null for a typeset cover."]
           },
@@ -195,7 +195,7 @@
           "response": {
             "book": ["object", "{ id, title, authors, year, url }"]
           },
-          "example": { "book": { "id": "deep-work-newport", "title": "Deep Work: Rules for Focused Success in a Distracted World", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work-newport" } }
+          "example": { "book": { "id": "deep-work", "title": "Deep Work", "authors": ["Cal Newport"], "year": 2016, "url": "https://stoareads.com/book/deep-work" } }
         }
       ]
     }
@@ -209,7 +209,7 @@
     [200, "", "It worked.", ""],
     [400, "", "A parameter is wrong, like shelf=dnf or more than 50 ids.", "{ \"error\": \"shelf is want, reading or read\" }"],
     [401, "invalid_key", "No key, a key with the wrong shape, or a key that was revoked.", "{ \"error\": \"This needs a valid Stoa API key\", \"code\": \"invalid_key\" }"],
-    [403, "missing_scope", "The key doesn't have the scope the route needs.", "{ \"error\": \"This key doesn't have the shelf:read scope\", \"code\": \"missing_scope\" }"],
+    [403, "missing_scope", "The key doesn't have the scope the route needs.", "{ \"error\": \"This key doesn’t have the shelf:read scope\", \"code\": \"missing_scope\" }"],
     [404, "not_found", "No such route, or no Stoa book by that id.", "{ \"error\": \"No Stoa book by that id\", \"code\": \"not_found\" }"],
     [405, "", "Anything but GET or HEAD. The API is read-only.", "{ \"error\": \"The Stoa API is read-only: use GET\" }"],
     [429, "", "Over the minute or day limit, or too many wrong keys from one address. Wait a minute; a day limit resets over 24 hours.", "{ \"error\": \"Too many requests. Try again in a minute.\" }"]

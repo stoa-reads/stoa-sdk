@@ -64,14 +64,14 @@ test('nothing shaped like a real key is in the docs or the source', () => {
 });
 
 test('the reference covers every SDK method, and each one calls the route the reference says', async () => {
-  const fetch = mockFetch(Object.fromEntries(['/me', '/me/shelf', '/me/goal', '/books', '/books/deep-work-newport'].map((p) => [p, { books: [], book: {}, goal: {} }])));
+  const fetch = mockFetch(Object.fromEntries(['/me', '/me/shelf', '/me/goal', '/books', '/books/deep-work'].map((p) => [p, { books: [], book: {}, goal: {} }])));
   const stoa = new Stoa({ apiKey: TEST_KEY, fetch });
   const calls = {
     'stoa.me.get()': () => stoa.me.get(),
     'stoa.shelf.list({ shelf })': () => stoa.shelf.list({ shelf: 'read' }),
     'stoa.goals.get({ year })': () => stoa.goals.get({ year: 2026 }),
-    'stoa.books.get(id)': () => stoa.books.get('deep-work-newport'),
-    'stoa.books.getMany(ids)': () => stoa.books.getMany(['deep-work-newport']),
+    'stoa.books.get(id)': () => stoa.books.get('deep-work'),
+    'stoa.books.getMany(ids)': () => stoa.books.getMany(['deep-work']),
   };
   const keyed = spec.resources.filter((r) => !r.keyless).flatMap((r) => r.endpoints);
   assert.deepEqual(keyed.map((e) => e.sdk).sort(), Object.keys(calls).sort(), 'every keyed endpoint names an SDK method, and every method is documented');

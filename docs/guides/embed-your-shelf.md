@@ -32,7 +32,7 @@ site, then load it once per page:
 <stoa-goal handle="ana-lima"></stoa-goal>
 
 <!-- One book, by its Stoa id -->
-<stoa-book book="deep-work-newport"></stoa-book>
+<stoa-book book="deep-work"></stoa-book>
 ```
 
 `<stoa-shelf>` takes `shelf` (`reading`, `want` or `read`; all three when left out) and `limit` (1 to 60, 12 by
