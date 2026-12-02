@@ -4,6 +4,8 @@ Read your Stoa shelf, your reading goal and Stoa's public books from your own co
 
 > Preview. The Stoa developer API is not switched on yet, so calls return 404 until it launches.
 
+**Docs:** [stoa-reads.github.io/stoa-sdk](https://stoa-reads.github.io/stoa-sdk/) (source in [`docs/`](docs/); `npm run docs:serve` to read them locally).
+
 ## Get a key
 
 Settings › Developer keys › New key. The key is shown once. Keep it on a server; never put it in a web page.
@@ -13,18 +15,21 @@ Settings › Developer keys › New key. The key is shown once. Keep it on a ser
 ```js
 import { Stoa } from '@stoa/sdk';
 
-const stoa = new Stoa({ apiKey: process.env.STOA_API_KEY });
-const reading = await stoa.shelf({ shelf: 'reading' });
-const { target, read } = await stoa.goal();
+const stoa = new Stoa({ apiKey: process.env.STOA_API_KEY, userAgent: 'my-site/1.0' });
+const reading = await stoa.shelf.list({ shelf: 'reading' });
+const { target, read } = await stoa.goals.get();
 console.log(`${read} of ${target} books this year`);
 ```
 
 | Method | Scope | Returns |
 |---|---|---|
-| `me()` | any | your reader page handle, address, visibility; the key's scopes |
-| `shelf({ shelf? })` | `shelf:read` | your books, without ratings or notes |
-| `goal({ year? })` | `goal:read` | `{ year, target, read }` |
-| `book(id)`, `books(ids)` | `catalog:read` | public Stoa books with their stoareads.com page |
+| `me.get()` | any | your reader page handle, address, visibility; the key's scopes |
+| `shelf.list({ shelf? })` | `shelf:read` | your books, without ratings or notes |
+| `goals.get({ year? })` | `goal:read` | `{ year, target, read }` |
+| `books.get(id)`, `books.getMany(ids)` | `catalog:read` | public Stoa books with their stoareads.com page |
+
+Testing: `import { mockFetch, TEST_KEY } from '@stoa/sdk/testing'` answers like the API, with no network or key.
+0.1 to 0.2 renames are in [CHANGELOG.md](CHANGELOG.md).
 
 Errors are `StoaError` with `status` and `code` (`invalid_key`, `missing_scope`, `not_found`). A 429 is retried once at most (`retries: 0` turns that off), and never when it asks for a wait over 60 seconds or the key has used its day.
 

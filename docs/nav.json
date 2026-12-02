@@ -1,0 +1,34 @@
+[
+  { "title": "Start here", "pages": [
+    { "file": "index.md" },
+    { "file": "api/getting-started.md" },
+    { "file": "api/keys-and-scopes.md" }
+  ]},
+  { "title": "Guides", "pages": [
+    { "file": "guides/your-shelf.md" },
+    { "file": "guides/a-readers-year.md" },
+    { "file": "guides/linking-by-id.md" },
+    { "file": "guides/embed-your-shelf.md" },
+    { "file": "guides/errors-and-testing.md" }
+  ]},
+  { "title": "API reference", "pages": [
+    { "reference": "me" },
+    { "reference": "shelf" },
+    { "reference": "goals" },
+    { "reference": "books" },
+    { "reference": "embeds" }
+  ]},
+  { "title": "JavaScript SDK", "pages": [
+    { "file": "sdk/index.md" },
+    { "file": "sdk/getting-started.md" },
+    { "file": "sdk/client.md" },
+    { "file": "sdk/changelog.md" }
+  ]},
+  { "title": "Embeds", "pages": [
+    { "file": "embed/index.md" }
+  ]},
+  { "title": "About", "pages": [
+    { "file": "roadmap.md" },
+    { "file": "contributing.md" }
+  ]}
+]

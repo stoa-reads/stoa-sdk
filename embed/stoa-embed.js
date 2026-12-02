@@ -2,7 +2,7 @@
 //
 //   <stoa-shelf handle="ana-lima" shelf="read" limit="12"></stoa-shelf>   a reader's books, as covers
 //   <stoa-goal handle="ana-lima"></stoa-goal>                             this year's reading goal and progress
-//   <stoa-book book="deep-work-newport"></stoa-book>                      one Stoa book (book=, since id= is the element's own)
+//   <stoa-book book="deep-work"></stoa-book>                      one Stoa book (book=, since id= is the element's own)
 //
 // They read Stoa's public embed data (GET /api/embed/...), the same as a signed-out visitor sees on the reader's
 // page, so a private page shows nothing. Every value from Stoa is set as text, never as HTML, and only https links
