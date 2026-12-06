@@ -1,10 +1,25 @@
 # @stoa/sdk
 
-Read your Stoa shelf, your reading goal and Stoa's public books from your own code.
+**Your reading, in your own code.** The Stoa API, a typed JavaScript client and drop-in web components for your shelf, your reading goal and Stoa's catalog of the best nonfiction.
+
+[Docs](https://stoa-reads.github.io/stoa-sdk/) · [Getting started](https://stoa-reads.github.io/stoa-sdk/api/getting-started/) · [Embeds](#embeds-stoaembed) · [Roadmap](docs/roadmap.md) · [stoareads.com](https://stoareads.com)
 
 > Preview. The Stoa developer API is not switched on yet, so calls return 404 until it launches.
 
-**Docs:** [stoa-reads.github.io/stoa-sdk](https://stoa-reads.github.io/stoa-sdk/) (source in [`docs/`](docs/); `npm run docs:serve` to read them locally).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/shots/readme-embeds-dark.png">
+  <img src="docs/shots/readme-embeds-light.png" alt="Two Stoa widgets on a page: a reading goal at 6 of 24 books, and a row of six books read, each with its cover." width="100%">
+</picture>
+
+<sub>Two lines of HTML, no key: `<stoa-goal>` and `<stoa-shelf>` on a demo reader's public page.</sub>
+
+[Stoa](https://stoareads.com) ranks the nonfiction that founders, operators, investors and scientists recommend, and keeps your shelf and your reading goal. This repo lets you take both anywhere:
+
+- **Put what you're reading on your own site**, live, with a web component and no backend.
+- **Track your year**: your goal, your pace and the books you finished, in a dashboard of your own.
+- **Link your notes to Stoa's book pages**: turn a list of book ids into titles, authors and stoareads.com links.
+
+Small on purpose: no dependencies, types included, Node 18 and up.
 
 ## Get a key
 
@@ -33,14 +48,6 @@ Testing: `import { mockFetch, TEST_KEY } from '@stoa/sdk/testing'` answers like 
 
 Errors are `StoaError` with `status` and `code` (`invalid_key`, `missing_scope`, `not_found`). A 429 is retried once at most (`retries: 0` turns that off), and never when it asks for a wait over 60 seconds or the key has used its day.
 
-The key is secret. The SDK refuses to run in a browser or a worker, talks only to `https:` addresses (`http://localhost` is allowed for tests), and never follows a redirect.
-
-Buy links (`amazonUrl`) carry Stoa's Amazon Associates tag: use them as given.
-
-## License
-
-Apache-2.0. See LICENSE and NOTICE.
-
 ## Embeds (`@stoa/embed`)
 
 Your shelf, your reading goal or one Stoa book on your own page. No key: the widgets read only what anyone can see on
@@ -62,3 +69,23 @@ no room.
 - A strict Content-Security-Policy needs `connect-src https://stoareads.app` and
   `img-src https://covers.openlibrary.org https://archive.org https://*.us.archive.org https://books.google.com`.
   The widgets need no inline styles or scripts.
+
+## Privacy by design
+
+- **Read-only.** A key reads the shelf and goal of the person who made it, and Stoa's public catalog. Nothing is ever written.
+- **Some things never leave Stoa.** Ratings, notes, Didn't finish, reading progress and Stoa's ranking data are not in the API, even for your own account.
+- **The key stays secret.** The SDK refuses to run in a browser or a worker, talks only to `https:` addresses (`http://localhost` is allowed for tests), and never follows a redirect.
+
+Buy links (`amazonUrl`) carry Stoa's Amazon Associates tag: use them as given.
+
+## What's next
+
+Launch on npm, per-key scopes, then Stoa's grades and public lists. Writes and Sign in with Stoa come later, each with its own review. The [roadmap](docs/roadmap.md) has the order; ideas are welcome as [issues](https://github.com/stoa-reads/stoa-sdk/issues).
+
+## Contributing
+
+The SDK, the widgets and the docs are all here. `npm test` runs everything with no network or key, and `npm run docs:serve` previews the docs site from [`docs/`](docs/). See [docs/contributing.md](docs/contributing.md). The website itself lives in [stoa-reads/stoa](https://github.com/stoa-reads/stoa).
+
+## License
+
+Apache-2.0. See LICENSE and NOTICE.
