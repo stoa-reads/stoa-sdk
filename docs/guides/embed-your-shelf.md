@@ -26,10 +26,10 @@ site, then load it once per page:
 
 ```html
 <!-- What you're reading now -->
-<stoa-shelf handle="ana-lima" shelf="reading"></stoa-shelf>
+<stoa-shelf handle="your-handle" shelf="reading"></stoa-shelf>
 
 <!-- This year's goal and progress -->
-<stoa-goal handle="ana-lima"></stoa-goal>
+<stoa-goal handle="your-handle"></stoa-goal>
 
 <!-- One book, by its Stoa id -->
 <stoa-book book="deep-work"></stoa-book>

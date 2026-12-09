@@ -57,10 +57,13 @@ no room.
 ```html
 <script type="module" src="https://your-site.example/stoa-embed.js"></script>
 
-<stoa-goal handle="ana-lima"></stoa-goal>
-<stoa-shelf handle="ana-lima" shelf="read" limit="12"></stoa-shelf>
+<stoa-goal handle="your-handle"></stoa-goal>
+<stoa-shelf handle="your-handle" shelf="read" limit="12"></stoa-shelf>
 <stoa-book book="deep-work"></stoa-book>
 ```
+
+- `handle` is yours: the part after `@` in your page's address (`stoareads.com/@your-handle`). Your page must be
+  public for the goal and shelf to show. `book` is a Stoa book id, the last part of its page's address.
 
 - `shelf` is `reading`, `want` or `read` (all three when left out). `limit` is 1 to 60, 12 by default.
 - Light and dark follow the visitor's system; `theme="light"` or `theme="dark"` fixes one. Restyle with the
