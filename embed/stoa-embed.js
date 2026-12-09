@@ -1,7 +1,7 @@
 // @stoa/embed: Stoa pieces for your own web page, as three custom elements. No key, no cookie, no dependencies.
 //
-//   <stoa-shelf handle="ana-lima" shelf="read" limit="12"></stoa-shelf>   a reader's books, as covers
-//   <stoa-goal handle="ana-lima"></stoa-goal>                             this year's reading goal and progress
+//   <stoa-shelf handle="your-handle" shelf="read" limit="12"></stoa-shelf>   a reader's books, as covers
+//   <stoa-goal handle="your-handle"></stoa-goal>                             this year's reading goal and progress
 //   <stoa-book book="deep-work"></stoa-book>                      one Stoa book (book=, since id= is the element's own)
 //
 // They read Stoa's public embed data (GET /api/embed/...), the same as a signed-out visitor sees on the reader's
